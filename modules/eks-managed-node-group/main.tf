@@ -57,7 +57,7 @@ locals {
   # Primary network interface must be EFA, remaining can be EFA or EFA-only
   efa_network_interfaces = [
     for i in range(local.num_network_cards) : {
-      associate_public_ip_address = false
+      associate_public_ip_address = i == 0 ? true : false
       delete_on_termination       = true
       device_index                = i == 0 ? 0 : 1
       network_card_index          = i
